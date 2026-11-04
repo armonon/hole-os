@@ -81,7 +81,7 @@
     lastFocus = document.activeElement; surface.hidden = false; H.os.classList.add('hc-active'); carryBar.hidden = false;
     const result=await navigate({ view, ...next });if(result!==false){const names={projects:'Projects',day:'Day',capture:'Capture',paperwork:'Paperwork',bounce:'Bounce',librarian:'Librarian',carry:'Projects',actions:'Actions',history:'History',create:'Create',weblab:'WebLab',lab:'Lab',rack:'Rack',atlas:'Atlas',tongue:'Tongue',crew:'Crew',momentous:'Momentous',publish:'Publish',relay:'Relay'};H.rememberApp?.(names[view]);}
   }
-  async function close() { try { await leavePublish(); await window.HoleLibraryCollections?.beforeLeave?.(); await window.HoleBounceLibrary?.beforeLeave?.(); await window.HoleLibraries?.beforeLeave?.(); await window.HoleExtensions?.beforeLeave?.(); await window.HoleWorldTools?.beforeLeave?.(); window.HoleWorldTools?.dispose?.(); if (editor && !await finishEditing()) { await window.HoleLibraryCollections?.cancelLeave?.(); await window.HoleBounceLibrary?.cancelLeave?.(); window.HoleLibraries?.cancelLeave?.(); cancelPublishLeave(); window.HoleWorldTools?.cancelLeave?.(); return; } await disposePublish(); await window.HoleLibraryCollections?.dispose?.(); await window.HoleBounceLibrary?.dispose?.(); await window.HoleLibraries?.dispose?.(); surface.hidden = true; H.os.classList.remove('hc-active'); cleanURLs(); H.root.querySelector('.hf-desk-stage').focus?.({ preventScroll: true }); } catch(error) { await window.HoleLibraryCollections?.cancelLeave?.(); await window.HoleBounceLibrary?.cancelLeave?.(); window.HoleLibraries?.cancelLeave?.(); cancelPublishLeave(); window.HoleWorldTools?.cancelLeave?.(); throw error; } }
+  async function close() { try { await leavePublish(); await window.HoleLibraryCollections?.beforeLeave?.(); await window.HoleBounceLibrary?.beforeLeave?.(); await window.HoleLibraries?.beforeLeave?.(); await window.HoleExtensions?.beforeLeave?.(); await window.HoleWorldTools?.beforeLeave?.(); window.HoleWorldTools?.dispose?.(); if (editor && !await finishEditing()) { await window.HoleLibraryCollections?.cancelLeave?.(); await window.HoleBounceLibrary?.cancelLeave?.(); window.HoleLibraries?.cancelLeave?.(); cancelPublishLeave(); window.HoleWorldTools?.cancelLeave?.(); return; } await disposePublish(); await window.HoleLibraryCollections?.dispose?.(); await window.HoleBounceLibrary?.dispose?.(); await window.HoleLibraries?.dispose?.(); H.os.classList.remove('hc-active'); cleanURLs(); H.root.querySelector('.hf-desk-stage').focus?.({ preventScroll: true }); renderEpoch++; surface.hidden = true; } catch(error) { await window.HoleLibraryCollections?.cancelLeave?.(); await window.HoleBounceLibrary?.cancelLeave?.(); window.HoleLibraries?.cancelLeave?.(); cancelPublishLeave(); window.HoleWorldTools?.cancelLeave?.(); throw error; } }
   function title(kicker, name, subtitle, actions = []) { const row = el('div', 'hc-title-row'), copy = el('div'); copy.append(el('p', 'hc-kicker', kicker), el('h1', '', name)); if (subtitle) copy.append(el('p', 'hc-subtitle', subtitle)); row.append(copy); const tools = el('div', 'hc-row'); tools.append(...actions); if((['day','paperwork','bounce'].includes(navigation.view)||navigation.view==='librarian'&&navigation.assetId)&&window.HoleToolWindows)tools.append(button('Open '+({day:'Day',paperwork:'Paperwork',bounce:'Bounce',librarian:'Librarian'}[navigation.view])+' in a window','panels-top-left',()=>openToolWindow(navigation.view)));row.append(tools); main.append(row); }
   function section(name) { const n = el('section', 'hc-section'); if (name) n.append(el('h2', '', name)); main.append(n); return n; }
   function empty(text, action) { const n = el('div', 'hc-empty', text); if (action) { n.append(el('br'), action); } return n; }
@@ -91,6 +91,9 @@
   async function performRender() {
     if (H.os.querySelector('.hc-dialog[open]')) { renderRequested = true; return; }
     await modalClosing;
+    // Refreshes must keep the mounted text editor, its focus and its recovery path.
+    // Only explicit Done/navigation may finish editing and replace this surface.
+    if (editor) { await flushDraft(editor); return; }
     try { await leavePublish(); await window.HoleLibraryCollections?.beforeLeave?.(); await window.HoleBounceLibrary?.beforeLeave?.(); await window.HoleLibraries?.beforeLeave?.(); await window.HoleExtensions?.beforeLeave?.(); await window.HoleWorldTools?.beforeLeave?.(); await window.HoleSpatial?.unmount(); } catch(error) { await window.HoleLibraryCollections?.cancelLeave?.(); await window.HoleBounceLibrary?.cancelLeave?.(); window.HoleLibraries?.cancelLeave?.(); cancelPublishLeave(); window.HoleWorldTools?.cancelLeave?.(); throw error; }
     const epoch = ++renderEpoch; await disposePublish(); await window.HoleLibraryCollections?.dispose?.(); await window.HoleBounceLibrary?.dispose?.(); await window.HoleLibraries?.dispose?.(); window.HoleUniverse?.unmount?.(main.querySelector('.hu-stage')); cleanURLs(); main.replaceChildren(); surface.dataset.presentation = navigation.presentation; surface.dataset.view = navigation.view; surface.dataset.scope = navigation.scope; surface.dataset.spatial = 'false'; sidebar.querySelectorAll('[data-view]').forEach(n => n.setAttribute('aria-current', n.dataset.view === navigation.view ? 'page' : 'false'));
     breadcrumbs();
@@ -190,7 +193,7 @@
 
   /* Object previews and editors intentionally use separate states. */
   async function renderObject(epoch) {
-    const asset = await C.get('assets', navigation.assetId); if (!asset || asset.state === 'trashed') { title('UNAVAILABLE OBJECT', 'This material is no longer here.', 'Its placement may still exist. Check Trash or return to your project.', [button('Back to project', 'arrow-left', () => navigate({ assetId: null }))]); return; }
+    const asset = await C.get('assets', navigation.assetId); if (epoch !== renderEpoch) return; if (!asset || asset.state === 'trashed') { title('UNAVAILABLE OBJECT', 'This material is no longer here.', 'Its placement may still exist. Check Trash or return to your project.', [button('Back to project', 'arrow-left', () => navigate({ assetId: null }))]); return; }
     const placement = navigation.placementId ? await C.get('placements', navigation.placementId) : null; const pinned = placement?.policy === 'pinned' || !!navigation.versionId; const record = await C.readAsset(asset.id, navigation.versionId || (pinned ? placement.versionId : undefined)); if (epoch !== renderEpoch) return;
     title(pinned ? 'PINNED VERSION' : 'LIVE OBJECT', asset.name, `Same asset across your spaces · ${date(record.version.createdAt)}`, [button('Further out', 'arrow-left', () => navigate({ assetId: null, scope: 'PROJECT' })), button('Quick Tools', 'ellipsis', () => quickTools(asset, placement, record.version.id))]);
     if (pinned) main.append(el('div', 'hc-history-label', 'This placement is pinned. Editing elsewhere will not change this approved version.'));
@@ -200,10 +203,12 @@
     if ((!pinned||pinnedNativePreview) && await window.HoleExtensions?.openAsset?.({...record,asset:{...record.asset,mime:record.version.mime}}, context())) return;
     const actions = el('div', 'hc-row');
     if(pinned&&!record.version.mime.startsWith('text/')) {
-      if(['application/json','application/vnd.hole.weblab+json','application/vnd.hole.experiment+json','application/vnd.hole.tool+json'].includes(record.version.mime)&&record.blob.size<=2097152)main.append(el('pre','hc-preview',await record.blob.text()));
+      if(['application/json','application/vnd.hole.weblab+json','application/vnd.hole.experiment+json','application/vnd.hole.tool+json'].includes(record.version.mime)&&record.blob.size<=2097152){
+if (epoch !== renderEpoch) return; if (epoch !== renderEpoch) return; const previewText = await record.blob.text(); if (epoch !== renderEpoch) return; main.append(el('pre','hc-preview',previewText));
+}
       actions.append(button('Open latest','arrow-up-right',()=>navigate({assetId:asset.id,placementId:null,versionId:null})),button('Branch this version','git-branch',async()=>{const result=await C.branchAsset(asset.id,record.version.id);await navigate({assetId:result.asset.id,placementId:null,versionId:null});}));
     }
-    if (record.version.mime?.startsWith('text/')) { const text = await record.blob.text(); main.append(el('div', 'hc-preview', text || 'An empty thought, ready when you are.')); actions.append(button(pinned ? 'Open latest' : 'Edit', 'pencil', async () => { if (pinned) return navigate({assetId:asset.id,placementId:null,versionId:null}); const latest=await C.readAsset(asset.id); if(!latest.version.mime.startsWith('text/')) return render(); await editText(latest); }, 'hc-primary')); if (pinned) actions.append(button('Branch this version', 'git-branch', async () => { const result = await C.branchAsset(asset.id, record.version.id); await navigate({ assetId: result.asset.id, placementId: null }); })); }
+    if (record.version.mime?.startsWith('text/')) { const text = await record.blob.text(); if (epoch !== renderEpoch) return; main.append(el('div', 'hc-preview', text || 'An empty thought, ready when you are.')); actions.append(button(pinned ? 'Open latest' : 'Edit', 'pencil', async () => { if (pinned) return navigate({assetId:asset.id,placementId:null,versionId:null}); const latest=await C.readAsset(asset.id); if(!latest.version.mime.startsWith('text/')) return render(); await editText(latest); }, 'hc-primary')); if (pinned) actions.append(button('Branch this version', 'git-branch', async () => { const result = await C.branchAsset(asset.id, record.version.id); await navigate({ assetId: result.asset.id, placementId: null }); })); }
     else if (record.version.mime?.startsWith('image/')) { const img = el('img', 'hc-media'); img.alt = asset.name; img.src = objectURL(record.blob); main.append(img); actions.append(button('Crop & resize', 'crop', () => imageTools(record), 'hc-primary'),button('Remove background','scissors',()=>cutoutTools(record))); }
     else if (record.version.mime?.startsWith('audio/') || record.version.mime?.startsWith('video/')) { main.append(empty('Listen or watch while moving between projects.', button('Open persistent player', 'play', () => openMedia(record)))); actions.append(button('Media tools', 'sliders-horizontal', () => mediaTools(record))); }
     else { main.append(empty(`${record.version.mime} · ${(record.blob.size / 1024).toFixed(1)} KB`, button('Download original', 'download', () => download(record.blob, asset.name)))); }
@@ -218,8 +223,10 @@
     if (/\.form$/i.test(asset.name)) actions.append(button('Extract garment source','shirt',()=>HoleGhostAuthoring.extract(record,context())),button(pinned ? 'Open pinned version in Form' : 'Open in Form','box',()=>openStudio(record,{},'hole.form'),'hc-primary'));
     if (/\.(cut|scenepilot\.json)$/i.test(asset.name)) actions.append(button('Open in ScenePilot','film',()=>linkScenePilot(record),'hc-primary'));
     actions.append(button('Carry', 'archive', () => addCarry(asset, record.version.id)), button('History', 'history', () => open('history', { assetId: asset.id })), button('Export', 'download', () => download(record.blob, asset.name))); main.append(actions);
-    const drafts = (await C.list('drafts')).filter(d => d.assetId === asset.id); if (drafts.length) { const note = el('div', 'hc-note', 'A durable draft is waiting. The committed version above has not changed.'); note.append(button(pinned?'Open latest to recover draft':'Recover draft', 'pencil', async () => pinned?open('projects',{assetId:asset.id,versionId:null,placementId:null}):/\.portfolio$/i.test(asset.name)?open('publish',{assetId:asset.id,versionId:null,placementId:null}):drafts.some(d=>d.editor==='captions')?HoleCaptionEditor.open(await C.readAsset(asset.id),context()):editText(record))); main.append(note); }
-    const refs = (await C.list('placements')).filter(p => p.resourceId === asset.id); const used = section('Used in'); const projects = await C.list('projects'); if (refs.length) refs.forEach(p => { const name = projects.find(q => q.id === p.sceneId)?.name || p.sceneId; used.append(button(`${name} · ${p.policy === 'pinned' ? 'Pinned' : 'Follows latest'}`, 'link', () => navigate({ projectId: p.sceneId, assetId: asset.id, placementId: p.id }))); }); else used.append(el('p', 'hc-subtitle', 'This original is available from Files and Paperwork.'));
+    const drafts = (await C.list('drafts')).filter(d => d.assetId === asset.id); if (epoch !== renderEpoch) return; if (drafts.length) { const note = el('div', 'hc-note', 'A durable draft is waiting. The committed version above has not changed.'); note.append(button(pinned?'Open latest to recover draft':'Recover draft', 'pencil', async () => pinned?open('projects',{assetId:asset.id,versionId:null,placementId:null}):/\.portfolio$/i.test(asset.name)?open('publish',{assetId:asset.id,versionId:null,placementId:null}):drafts.some(d=>d.editor==='captions')?HoleCaptionEditor.open(await C.readAsset(asset.id),context()):editText(record))); main.append(note); }
+    const refs = (await C.list('placements')).filter(p => p.resourceId === asset.id);
+if (epoch !== renderEpoch) return; const used = section('Used in'); const projects = await C.list('projects');
+if (epoch !== renderEpoch) return; if (refs.length) refs.forEach(p => { const name = projects.find(q => q.id === p.sceneId)?.name || p.sceneId; used.append(button(`${name} · ${p.policy === 'pinned' ? 'Pinned' : 'Follows latest'}`, 'link', () => navigate({ projectId: p.sceneId, assetId: asset.id, placementId: p.id }))); }); else used.append(el('p', 'hc-subtitle', 'This original is available from Files and Paperwork.'));
   }
   const studios = new Map(), restoredReaderWindows = new Map();
   function retainWindowFailure(host,instanceId,error){
@@ -308,13 +315,49 @@
     navigation.scope = 'OBJECT_EDIT'; await persistNavigation(); H.icons(); area.focus({ preventScroll: true });
   }
   async function flushDraft(current = editor) {
-    if (!current) return; clearTimeout(current.timer);
-    current.pending = current.pending.catch(() => {}).then(async () => { if (!current.changed && current.revision) return; const text = current.input.value; const snapshot = { id: current.id, assetId: current.assetId, baseVersionId: current.baseVersionId, editor:'text', text, revision: current.revision, selection: { start: current.input.selectionStart, end: current.input.selectionEnd }, scroll: current.input.scrollTop };
-      try { const saved = await C.saveDraft(snapshot); current.revision = saved.revision; current.changed = current.input.value !== text; current.failed = false; current.label.dataset.error = 'false'; current.label.textContent = current.changed ? 'Saving newer changes…' : 'Draft saved locally'; } catch (error) { current.failed = true; current.label.dataset.error = 'true'; current.label.textContent = `${error.message} Your text remains here. Retry or export the draft.`; throw error; }
-    }); await current.pending;
-    if (current.changed && !current.failed) return flushDraft(current);
-    if (current.instanceId) await HoleRuntime.checkpoint(current.instanceId);
-  }
+        if (!current) return; clearTimeout(current.timer);
+        current.pending = current.pending.catch(() => {}).then(async () => {
+          const text = current.input.value;
+          const snapshot = { id: current.id, assetId: current.assetId, baseVersionId: current.baseVersionId, editor:'text', text, revision: current.revision, selection: { start: current.input.selectionStart, end: current.input.selectionEnd }, scroll: current.input.scrollTop };
+
+          // Early-return guard: if state matches last successful snapshot, skip write
+          if (current.revision && !current.failed && current.lastSuccessfulSnapshot) {
+            const prev = current.lastSuccessfulSnapshot;
+            if (text === prev.text &&
+                snapshot.selection.start === prev.selection.start &&
+                snapshot.selection.end === prev.selection.end &&
+                snapshot.scroll === prev.scroll) {
+              current.changed = false;
+              current.label.dataset.error = 'false';
+              current.label.textContent = 'Draft saved locally';
+              return; // No write needed
+            }
+          }
+
+          try {
+            const saved = await C.saveDraft(snapshot);
+            // Persist selection/scroll even if text is unchanged
+            current.changed = (current.input.value !== text) ||
+                              (current.input.selectionStart !== snapshot.selection.start) ||
+                              (current.input.selectionEnd !== snapshot.selection.end) ||
+                              (current.input.scrollTop !== snapshot.scroll);
+            current.revision = saved.revision;
+            // Cache the last successful state to prevent redundant writes
+            current.lastSuccessfulSnapshot = { text, selection: snapshot.selection, scroll: snapshot.scroll, revision: saved.revision };
+            current.failed = false;
+            current.label.dataset.error = 'false';
+            current.label.textContent = current.changed ? 'Saving newer changes…' : 'Draft saved locally';
+          } catch (error) {
+            current.failed = true;
+            current.label.dataset.error = 'true';
+            current.label.textContent = `${error.message} Your text remains here. Retry or export the draft.`;
+            throw error;
+          }
+        });
+        await current.pending;
+        if (current.changed && !current.failed) return flushDraft(current);
+        if (current.instanceId) await HoleRuntime.checkpoint(current.instanceId);
+      }
   function finishEditing() {
     if (!editor) return Promise.resolve(true);
     const current = editor;
@@ -382,18 +425,24 @@
   async function addCarry(asset,versionId=asset.headVersionId) { const record=await C.readAsset(asset.id,versionId);if(record.asset.state!=='active')throw Error('Restore this asset from Trash before using Carry.');if (!(await C.list('carry')).some(r => r.assetId === asset.id && r.versionId === versionId)) await put('carry', { id: uid(), assetId: asset.id, versionId, sourceProjectId: navigation.projectId }); await updateCarry(); notify(asset.name + ' is in Carry.'); }
   async function updateCarry() { try { carryBar.querySelector('.hc-carry-count').textContent = String((await C.list('carry')).length); } catch {} }
   async function renderCarry() {
+    const epoch = renderEpoch;
+    const isCurrent = () => !surface.hidden && epoch === renderEpoch;
+    if (!isCurrent()) return;
     title('CARRY', 'A pocket between places.', 'Each reference keeps its selected version and original destination.', [button('Keep a snippet', 'file-text', () => { const d = modal('Keep a snippet'); const text = input('Snippet', 'textarea'); d.append(text.wrap, button('Keep', 'check', async () => { if (!text.input.value.trim()) throw new Error('Write a snippet first.'); await put('carry', { id: uid(), kind: 'snippet', text: text.input.value, sourceProjectId: navigation.projectId }); d.close(); await render(); }), button('Cancel', 'x', () => d.close())); })]);
     const records = await C.list('carry'), projects = await C.list('projects');
+    if (!isCurrent()) return;
     for (const item of records) {
       const row = el('section', 'hc-note'); main.append(row);
       let record;
-      try { record = await HoleContinuityModel.resolveCarry(C, item); } catch (error) { row.append(el('h2', '', 'Unavailable reference'), el('p', '', error.message)); }
+      try { record = await HoleContinuityModel.resolveCarry(C, item, { isCurrent }); } catch (error) { if (!isCurrent()) return; row.append(el('h2', '', 'Unavailable reference'), el('p', '', error.message)); }
       if (record) {
         row.append(el('h2', '', record.asset?.name || 'Text snippet'));
         if (record.snippet !== undefined) row.append(el('pre', 'hc-preview', record.snippet));
         else if (record.version.mime.startsWith('image/')) { const img = el('img', 'hc-media'); img.alt = record.asset.name; img.src = objectURL(record.blob); row.append(img); }
         else if (/^(audio|video)\//.test(record.version.mime)) { const media = el(record.version.mime.startsWith('audio/') ? 'audio' : 'video', 'hc-media'); media.controls = true; media.src = objectURL(record.blob); row.append(media); }
-        else if (record.version.mime.startsWith('text/')) row.append(el('pre', 'hc-preview', (await record.blob.text()).slice(0, 4000)));
+        else if (record.version.mime.startsWith('text/')) {
+const carryPreviewText = await record.blob.text(); if (!isCurrent()) return; row.append(el('pre', 'hc-preview', carryPreviewText.slice(0, 4000)));
+}
         const dest = el('select', 'hc-input'); dest.setAttribute('aria-label', 'Destination project');
         for (const p of projects) { const option = el('option', '', p.name); option.value = p.id; dest.append(option); }
         dest.value = navigation.projectId || projects[0]?.id || '';
