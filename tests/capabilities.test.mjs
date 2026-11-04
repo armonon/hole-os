@@ -19,7 +19,7 @@ test('every actual app has one explicit, human-readable classification', () => {
   const external = { window: {} }; vm.runInNewContext(ecosystem, external);
   const names = [...base, ...external.window.HoleCatalog.map(app => app.name)];
   const entries = plain(capabilities.list());
-  assert.equal(names.length, 68);
+  assert.equal(names.length, 69);
   assert.deepEqual(entries.map(app => app.name).sort(), names.sort());
   assert.equal(new Set(entries.map(app => app.name)).size, entries.length);
   for (const app of entries) {
@@ -30,7 +30,7 @@ test('every actual app has one explicit, human-readable classification', () => {
 });
 
 test('classification distinguishes local tools, sample previews, external launchers and future systems', () => {
-  for (const name of ['Notes', 'Files', 'Clock', 'Browser', 'Bounce', 'Librarian']) assert.equal(capabilities.get(name).status, 'local');
+  for (const name of ['Aperture', 'Notes', 'Files', 'Clock', 'Browser', 'Bounce', 'Librarian']) assert.equal(capabilities.get(name).status, 'local');
   for (const name of ['Music', 'Photos']) assert.equal(capabilities.get(name).status, 'partial');
   for (const name of ['Luma', 'Glyph', 'Form', 'StemDeck']) assert.equal(capabilities.get(name).status, 'external');
   for (const name of ['Windows', 'Linux', 'Mac']) assert.equal(capabilities.get(name).status, 'future');

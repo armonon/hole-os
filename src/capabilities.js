@@ -6,6 +6,7 @@
   const labels = Object.freeze({ local: 'Local utility', external: 'External app', partial: 'Partial preview', concept: 'Concept', future: 'Future capability' });
   const entry = (status, description) => Object.freeze({ status, label: labels[status], description });
   const catalog = Object.freeze({
+    Aperture: entry('local', 'Separate local world at /aperture/ with Seeds, Bonds, lenses, Branches and JSON transfer. Explicit text/Markdown file linking, versioned edits and restore use Hole storage. Local model inference is unavailable.'),
     Projects: entry('local', 'Real project membership, linked objects, previews, durable drafts and return paths.'),
     Day: entry('local', 'Local zoned events, project tasks and contacts with calendar and data exports.'),
     Capture: entry('local', 'Capture text, links, pasted images, files and supported user-initiated voice recordings into a project or Inbox.'),

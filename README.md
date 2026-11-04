@@ -8,6 +8,10 @@ The [28 October visual delivery](docs/evidence/visual-overhaul-20261028.md) carr
 
 To continue the remaining program, use the [autonomous completion prompt](docs/implementation/autonomous-completion.md).
 
+## Aperture
+
+Open `/aperture/` or launch Aperture from the App Drawer/search. This separate experimental world supports Seeds, Bonds, six lenses, Branches, Pacts, Traces, undo/redo and JSON export/import. Its browser storage (`hole-os-aperture-v1`) is separate from the original desktop. Export a JSON backup from the Aperture menu; The Hole files control links text/Markdown to Seeds and saves real, recoverable file versions. Full Hole backups include those files, but the separate Aperture world still needs JSON export. Local model inference is unavailable because this checkout does not include the UCO companion. See [integration notes](docs/implementation/aperture.md).
+
 ## Open and develop
 
 - [Latest live visual overhaul](https://hole-os-armonon.netlify.app/) — `c0dd763`; see [production receipt](docs/evidence/production-c0dd763.json).

@@ -158,3 +158,7 @@ During the 2026-10-23 audit, web extraction read the actual Locker and Converter
 This catalog update performed source/evidence review only and did not send messages, publish private material or modify external apps. The broader local implementation has automated real HTTP account/transfer and SDK/Core tests, and integration-agent browser checks of local actions, PDF output and Relay upload/restore. Those results do not establish a deployed studio bridge, upstream NOW/Circle integration, production account hosting or native execution. Physical touch, Safari, real trackpad and browser/device-specific checks remain separate acceptance work.
 
 Cutout, bounded four-stem separation and English transcription/caption correction now have actual local engine/output evidence. Key/BPM estimators are experimental with explicit ambiguity, not calibrated accuracy. Tongue remains distinct from the speech Action. Geocoding/routing, authorized providers, public hosting, continuous collaborative sync and retained studio consolidation retain their stated integration gates. The catalog must continue distinguishing implemented paths from these gates as work progresses.
+
+## Aperture
+
+Local experiment at `/aperture/`, available in App Drawer/search. Retained Seeds, Bonds, lenses, Branches, Pacts, Traces and local JSON transfer; separate browser storage. Explicit Hole text/Markdown linking, versioned editing and previous-version restore are connected. No media-studio editing, sync, companion inference or multiplayer.

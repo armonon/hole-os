@@ -1,6 +1,7 @@
 /* Public browser destinations verified against thecreatingco.com, 2026-10-23.
  * Opening an app does not silently transfer the user's files to another origin. */
 window.HoleCatalog = [
+  {name:'Aperture',icon:'aperture',color:'#93b8c8',url:'/aperture/',description:'A separate local world of Seeds, Bonds, six lenses and alternate Branches.'},
   {name:'Luma',icon:'paintbrush',color:'#a08bc8',url:'https://luma.thecreatingco.com/studio',description:'Layered image editing and visual ideas.'},
   {name:'Glyph',icon:'type',color:'#b7a788',url:'https://glyph-studio-610.netlify.app/',description:'Draw letterforms and build a font.'},
   {name:'Form',icon:'box',color:'#859fae',url:'https://form.thecreatingco.com/studio',description:'A browser workspace for 3D and CAD.'},

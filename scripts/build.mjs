@@ -21,7 +21,7 @@ export async function build() {
   // Mirror the source vendor tree so removed engines cannot linger in offline builds.
   await rm(path.join(publicRoot, 'assets', 'vendor'), { recursive: true, force: true });
   await cp(path.join(sourceRoot, 'vendor'), path.join(publicRoot, 'assets', 'vendor'), { recursive: true });
-  await Promise.all((await readdir(sourceRoot)).filter(name => /\.(js|css)$/.test(name) && name !== 'service-worker.js').map(name => copyFile(path.join(sourceRoot, name), path.join(publicRoot, 'assets', name))));
+  await Promise.all((await readdir(sourceRoot)).filter(name => /\.(js|css)$/.test(name) && name !== 'service-worker.js' && !name.startsWith('aperture-')).map(name => copyFile(path.join(sourceRoot, name), path.join(publicRoot, 'assets', name))));
   await Promise.all([
     copyFile(path.join(sourceRoot, 'standalone.css'), path.join(publicRoot, 'assets', 'standalone.css')),
     copyFile(path.join(sourceRoot, 'persistence.js'), path.join(publicRoot, 'assets', 'persistence.js')),
@@ -30,6 +30,13 @@ export async function build() {
     readFile(path.join(publicRoot, 'assets', 'LUCIDE-LICENSE.txt'))
   ]);
   await writeFile(path.join(publicRoot, 'index.html'), shell.replace(placeholder, () => fragment), 'utf8');
+  await mkdir(path.join(publicRoot, 'aperture', 'assets'), { recursive: true });
+  for (const name of ['aperture-files.js', 'aperture-model.js', 'aperture-ui.js', 'aperture-os.css', 'aperture-uco-bridge.js']) {
+    const output = name === 'aperture-uco-bridge.js' ? 'uco-bridge.js' : name;
+    await copyFile(path.join(sourceRoot, name), path.join(publicRoot, 'aperture', 'assets', output));
+    await rm(path.join(publicRoot, 'assets', name), { force: true });
+  }
+  await copyFile(path.join(sourceRoot, 'aperture-os.html'), path.join(publicRoot, 'aperture', 'index.html'));
   await buildOffline(publicRoot, sourceRoot);
   return path.join(publicRoot, 'index.html');
 }

@@ -1,0 +1,72 @@
+{
+  "deployment": {
+    "site_id": "42b4e485-3f70-4356-9c41-2b338f1bf6cc",
+    "site_name": "hole-os-armonon",
+    "deploy_id": "6aebb0bb9b37dbe0e5a87a06",
+    "deploy_url": "https://6aebb0bb9b37dbe0e5a87a06--hole-os-armonon.netlify.app",
+    "logs": "https://app.netlify.com/projects/hole-os-armonon/deploys/6aebb0bb9b37dbe0e5a87a06",
+    "function_logs": "https://app.netlify.com/projects/hole-os-armonon/logs/functions?scope=deploy:6aebb0bb9b37dbe0e5a87a06",
+    "edge_function_logs": "https://app.netlify.com/projects/hole-os-armonon/logs/edge-functions?scope=deployid:6aebb0bb9b37dbe0e5a87a06"
+  },
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "matches": true,
+      "sha256": "40ee93ced1b3bf060e63fc4d948adc12fa7f6139df20b978c2002249dd2f9438"
+    },
+    {
+      "path": "/aperture/",
+      "status": 200,
+      "matches": true,
+      "sha256": "920619f86e0723a0d172397b6b38be58bf88e2a9706e797bc96df333c04a890d"
+    },
+    {
+      "path": "/aperture/assets/aperture-model.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "aaa91e37739b5ed1a577a633ba671d81db40dea3c2260ccf8bc4055b747b90e5"
+    },
+    {
+      "path": "/aperture/assets/aperture-ui.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "6c56c5187adf210c5012894cf705cd7762d78303cabdda9e16b19e2eddd13ceb"
+    },
+    {
+      "path": "/aperture/assets/aperture-files.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "fad7f5d1181c5f771f0ed9f1ce407d617ba687466b979d6850625e0699cc8c75"
+    },
+    {
+      "path": "/aperture/assets/aperture-os.css",
+      "status": 200,
+      "matches": true,
+      "sha256": "b342b8dd3a32e14cb7b6ad0ca61430a1f703d0528e47166c93646ad5ec950833"
+    },
+    {
+      "path": "/assets/core.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "b78a7a44ccc266753864084da4bc2c46760cbf88828e99c4b346a5407e6afd33"
+    },
+    {
+      "path": "/assets/ecosystem.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "7b03f76b775911dfd869cd521536fc0cc70ef8f080fa95ba8d8b90541a181405"
+    },
+    {
+      "path": "/service-worker.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "7a33d876d0dba88fcb8ccb65e69f6bb528c573804b08fdec6640a3dbea5d83e1"
+    }
+  ],
+  "tests": {
+    "passed": 681,
+    "failed": 0
+  },
+  "browser": "Hosted file roundtrip, original Files, JSON roundtrip, mobile 390x844; no console errors"
+}

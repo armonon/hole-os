@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c1018">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://127.0.0.1:8790 http://localhost:8790; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Hole OS Aperture — an experimental post-app computer built around Seeds, Bonds, Holes, Fields, Branches, Pacts, and Traces.">
+  <title>Aperture / Hole OS</title>
+  <link rel="stylesheet" href="./assets/aperture-os.css">
+</head>
+<body>
+  <div class="ap-app" id="ap-app">
+    <header class="ap-header">
+      <a class="ap-identity" href="../" aria-label="Return to the original Hole OS"><span class="ap-logo">◌</span><span><strong>hole</strong><small>APERTURE / 01</small></span></a>
+      <nav id="ap-lenses" class="ap-lenses" aria-label="Lenses"></nav>
+      <div class="ap-head-actions">
+        <span class="ap-local"><span class="ap-dot"></span> LOCAL EXPERIMENT</span>
+        <button class="ap-icon-button ap-mobile-fields" data-act="toggle-field" title="Field, gestures and Pact" aria-label="Open Field controls" aria-expanded="false">☷</button>
+        <button class="ap-icon-button" data-act="undo" title="Undo (⌘/Ctrl+Z)" aria-label="Undo">↶</button>
+        <button class="ap-icon-button" data-act="redo" title="Redo (⌘/Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+        <button class="ap-top-menu" data-act="menu" aria-label="Open workspace menu">•••</button>
+      </div>
+    </header>
+    <button type="button" class="ap-scrim" id="ap-scrim" data-act="toggle-field" aria-label="Close Field controls" hidden></button>
+
+    <div class="ap-workspace">
+      <aside class="ap-left" aria-label="Field and operators">
+        <div class="ap-side-scroll">
+          <div class="ap-eyebrow">YOU ARE INSIDE</div>
+          <div class="ap-world-title"><h1 id="ap-world-name">The unfinished film</h1><button class="ap-quiet" data-act="rename" aria-label="Rename world">✎</button></div>
+          <p class="ap-muted" id="ap-world-subtitle">A field of unfinished possibilities.</p>
+
+          <div class="ap-section-heading"><span>THE FIELD</span><span class="ap-section-symbol">✦</span></div>
+          <label class="ap-field-label" for="ap-intent">Present intention</label>
+          <textarea id="ap-intent" rows="3" spellcheck="true"></textarea>
+          <div class="ap-sliders" id="ap-sliders"></div>
+          <button class="ap-inline-button" data-act="tilt">Apply field changes <span>↗</span></button>
+
+          <div class="ap-section-heading"><span>TRANSFORM</span><span class="ap-section-symbol">↗</span></div>
+          <div class="ap-verb-grid">
+            <button data-act="open"><span>◌</span>Open</button>
+            <button data-act="braid"><span>⌁</span>Braid</button>
+            <button data-act="peel"><span>⌑</span>Peel</button>
+            <button data-act="rehearse"><span>▷</span>Rehearse</button>
+            <button data-act="anchor"><span>⌖</span>Anchor</button>
+            <button data-act="witness"><span>◷</span>Witness</button>
+            <button data-act="offer"><span>↗</span>Offer</button>
+            <button data-act="release"><span>×</span>Release</button>
+          </div>
+          <button class="ap-new-seed" data-act="add"><span>＋</span> Plant a new Seed</button>
+          <button class="ap-inline-button" data-act="files">▤ Hole files <span>↗</span></button>
+          <button class="ap-inline-button" data-act="intelligence">◉ Local model intelligence <span>↗</span></button>
+
+          <div class="ap-section-heading"><span>YOUR PACT</span><span class="ap-section-symbol">◇</span></div>
+          <div id="ap-pacts"></div>
+          <p class="ap-disclaimer">No cloud sync, autonomous publishing, or live collaboration. All suggestions are deterministic drafts.</p>
+        </div>
+      </aside>
+
+      <main class="ap-main" aria-label="Aperture workspace">
+        <div class="ap-stagebar">
+          <div class="ap-stage-heading"><span id="ap-lens-kicker">SPATIAL LENS</span><h2 id="ap-stage-title">A field of possibilities</h2></div>
+          <div class="ap-stage-tools">
+            <span id="ap-branch-indicator" class="ap-branch-label">◉ PRESENT</span>
+            <button data-act="new-branch" title="Fork a reversible reality">＋ Branch</button>
+            <button data-act="toggle-inspector" class="ap-mobile-inspect" aria-expanded="false">Inspect ↗</button>
+            <button data-act="zoom-out" class="ap-spatial-control" aria-label="Zoom out">−</button>
+            <button data-act="zoom-reset" class="ap-spatial-control" aria-label="Reset view">100%</button>
+            <button data-act="zoom-in" class="ap-spatial-control" aria-label="Zoom in">＋</button>
+          </div>
+        </div>
+        <div class="ap-stage-container" id="ap-stage-container">
+          <div class="ap-stage" id="ap-stage" tabindex="0" aria-label="Interactive Aperture world"></div>
+          <div class="ap-stage-bottom"><span id="ap-stage-hint">Drag a seed. Drag empty space to explore. Scroll to zoom.</span><span id="ap-world-stats"></span></div>
+        </div>
+        <div class="ap-bottom-panel" id="ap-bottom-panel"></div>
+      </main>
+
+      <aside class="ap-inspector" aria-label="Selection and relationships">
+        <div id="ap-inspector-content" class="ap-inspector-scroll"></div>
+      </aside>
+    </div>
+
+    <footer class="ap-footer">
+      <div class="ap-footer-gesture">⌘ <span>THOUGHT IS A MATERIAL</span></div>
+      <form id="ap-talk-form" class="ap-talk" autocomplete="off">
+        <span class="ap-talk-symbol">✧</span>
+        <input id="ap-talk" aria-label="Talk to Aperture" placeholder="Open a possibility, make a connection, ask a question…">
+        <button type="button" id="ap-voice" title="Speak using browser dictation" aria-label="Use microphone" hidden>◉</button>
+        <button type="submit" aria-label="Submit">↗</button>
+      </form>
+      <div class="ap-footer-help">PRESS <kbd>/</kbd> TO THINK</div>
+    </footer>
+  </div>
+  <dialog id="ap-dialog" class="ap-dialog" aria-label="Aperture action">
+    <form id="ap-dialog-form" method="dialog">
+      <div class="ap-dialog-header"><div><span class="ap-eyebrow" id="ap-dialog-kicker">APERTURE</span><h2 id="ap-dialog-title">Create</h2></div><button type="button" id="ap-dialog-close" aria-label="Close dialog">×</button></div>
+      <div id="ap-dialog-body"></div>
+      <div class="ap-dialog-actions"><button type="button" id="ap-dialog-cancel">Cancel</button><button type="submit" id="ap-dialog-submit">Continue ↗</button></div>
+    </form>
+  </dialog>
+  <input type="file" id="ap-import-file" accept="application/json,.json" hidden>
+  <div class="ap-toast" id="ap-toast" role="status" aria-live="polite" hidden></div>
+  <script src="../assets/core.js"></script>
+  <script type="module" src="./assets/aperture-ui.js"></script>
+</body>
+</html>
