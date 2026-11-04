@@ -1,0 +1,117 @@
+{
+  "deployment": {
+    "site_id": "42b4e485-3f70-4356-9c41-2b338f1bf6cc",
+    "site_name": "hole-os-armonon",
+    "deploy_id": "6aebb2a68d54c65301959050",
+    "deploy_url": "https://6aebb2a68d54c65301959050--hole-os-armonon.netlify.app",
+    "logs": "https://app.netlify.com/projects/hole-os-armonon/deploys/6aebb2a68d54c65301959050",
+    "function_logs": "https://app.netlify.com/projects/hole-os-armonon/logs/functions",
+    "edge_function_logs": "https://app.netlify.com/projects/hole-os-armonon/logs/edge-functions",
+    "url": "https://hole-os-armonon.netlify.app"
+  },
+  "sourceCommit": "b4c614605312851d170fcf54338f9d02052d41fd",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "matches": true,
+      "sha256": "40ee93ced1b3bf060e63fc4d948adc12fa7f6139df20b978c2002249dd2f9438"
+    },
+    {
+      "path": "/aperture/",
+      "status": 200,
+      "matches": true,
+      "sha256": "cdca8c2e66ea9b620705226dd564c31fe2521b0fac7cf08d6b58fb8decf7053a"
+    },
+    {
+      "path": "/aperture/index.html",
+      "status": 200,
+      "matches": true,
+      "sha256": "cdca8c2e66ea9b620705226dd564c31fe2521b0fac7cf08d6b58fb8decf7053a"
+    },
+    {
+      "path": "/aperture/assets/aperture-model.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "aaa91e37739b5ed1a577a633ba671d81db40dea3c2260ccf8bc4055b747b90e5"
+    },
+    {
+      "path": "/aperture/assets/aperture-ui.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "61edcee56a283cef7ebc4e9f56f80e99667dd33269ee5382c533dc71cb5e3efc"
+    },
+    {
+      "path": "/aperture/assets/aperture-files.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "fad7f5d1181c5f771f0ed9f1ce407d617ba687466b979d6850625e0699cc8c75"
+    },
+    {
+      "path": "/aperture/assets/aperture-os.css",
+      "status": 200,
+      "matches": true,
+      "sha256": "cbfb98d6785e00fdfe4de610728d328d77938f60287bb63fc4af03c5f9939026"
+    },
+    {
+      "path": "/assets/core.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "b78a7a44ccc266753864084da4bc2c46760cbf88828e99c4b346a5407e6afd33"
+    },
+    {
+      "path": "/assets/offline.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "050ab0dd5f97929cbeab9d35a46349ff06a19dae5bc1a3ff9666066d9ae4b917"
+    },
+    {
+      "path": "/assets/ecosystem.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "7b03f76b775911dfd869cd521536fc0cc70ef8f080fa95ba8d8b90541a181405"
+    },
+    {
+      "path": "/assets/continuity.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "629f1dff09b1531feaab81c13c5f651397800c591725f6bf6311c0d9bd61d6fc"
+    },
+    {
+      "path": "/assets/continuity-model.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "5ea2f4eb6199225dc9b02dc81af64b4c6fa4c2245d8171fdade75c9e4842cb12"
+    },
+    {
+      "path": "/service-worker.js",
+      "status": 200,
+      "matches": true,
+      "sha256": "d7ffec93348520c90e13926cea327a70e0b5eedf2448dd1b6ac3b5e1024df987"
+    }
+  ],
+  "tests": {
+    "passed": 710,
+    "failed": 0
+  },
+  "browser": {
+    "productionRoute": "https://hole-os-armonon.netlify.app/aperture/",
+    "cacheUpdate": "Existing saved desktop received Update, preserved windows, then navigated to Aperture through the corrected active worker.",
+    "consoleErrors": [],
+    "screenshot": "docs/evidence/aperture-production.png",
+    "previewWorkflow": [
+      "Create/link Markdown file",
+      "Save new immutable version",
+      "Reload pinned reference",
+      "Restore original as new version",
+      "Read restored content in original Hole Files",
+      "Export/import workspace JSON",
+      "390x844 mobile Inspector and editor"
+    ],
+    "limits": [
+      "Physical iPhone Safari and separate Chromium not tested",
+      "Unsaved text has a close/reload warning but no durable automatic draft",
+      "Local AI unavailable"
+    ]
+  }
+}

@@ -227,3 +227,7 @@ Native arrangement regression (Chrome155): older snapshot/recovery never replace
 See [visual overhaul qualification](visual-overhaul-20261028.md) for the shared workbench/window/desktop design, 660 passing tests, generated-browser regression checks and phone/zoom coverage. The prior screenshots and review links above remain historical; the visual delivery records its own revision, deployed byte receipt and limitations.
 
 Production update: Netlify allowance restored by owner; latest build `c0dd763` deployed to the main Hole site by explicit request. Hosted visual journey passes. See [425-file production receipt](production-c0dd763.json) and [hosted browser receipt](production-c0dd763-browser.json). Prior quota/preparing evidence is historical.
+
+## Aperture release — 4 November 2026
+
+[Aperture is live](https://hole-os-armonon.netlify.app/aperture/). The release preserves the seven subsequent remote Hole fixes and adds a namespaced spatial world, explicit text/Markdown file linking, immutable file edits and restoration, and correct offline routing/update coordination. Build and all 710 tests pass. Hosted file roundtrip, JSON transfer, mobile layout, original Files, and the existing-profile production Update path were checked. See [production receipt](aperture-production.json), [final preview](aperture-final-preview.json), and [integration scope](../implementation/aperture.md). Local AI, media-studio adapters, physical device certification and full world backup integration remain outside this release.
