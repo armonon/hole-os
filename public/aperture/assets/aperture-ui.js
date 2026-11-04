@@ -32,10 +32,11 @@ let dialogSubmit = null;
 const companion = window.HoleOperatorBridge?.create();
 let pairedModels = [];
 const holeFiles = createFileDialogs({ core: window.HoleCore, dispatch, getState: () => currentWorld(state), toast });
+window.HoleApertureLifecycle = Object.freeze({ beforeLeave: () => save() });
 
 function save() {
-  try { localStorage.setItem(APERTURE_STORAGE_KEY, JSON.stringify(state)); }
-  catch { toast('Storage is full or disabled. Export your world to preserve it.'); }
+  try { localStorage.setItem(APERTURE_STORAGE_KEY, JSON.stringify(state)); return true; }
+  catch { toast('Storage is full or disabled. Export your world to preserve it.'); return false; }
 }
 function toast(message) {
   const element = $('ap-toast');

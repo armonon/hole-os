@@ -50,7 +50,9 @@ self.addEventListener('fetch', event => {
       if (await cache.match('/__hole_offline_ready__')) {
         const clientId = event.resultingClientId || event.clientId;
         if (clientId) await (await caches.open(CLIENTS)).put('/client/' + encodeURIComponent(clientId), new Response(CACHE));
-        return await cache.match('/index.html');
+        const directoryIndex = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname + '/index.html';
+        const page = paths.has(url.pathname) ? url.pathname : paths.has(directoryIndex) ? directoryIndex : '/index.html';
+        return await cache.match(page) || new Response('This offline page is incomplete. Reload online to repair it.', { status: 503 });
       }
       return fetch(request);
     })());

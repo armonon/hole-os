@@ -28,7 +28,7 @@
   async function prepare(requestId, worker) {
     if (activeUpdate) return activeUpdate.requestId === requestId ? activeUpdate.promise : false;
     if (document.querySelector('dialog[open]')) return false;
-    const root = document.getElementById('hole-fluid-os'); if (!root) return false;
+    const root = document.getElementById('hole-fluid-os') || document.getElementById('ap-app'); if (!root) return false;
     const session = { requestId, worker, root, wasInert: root.inert, ready: false, cancelled: false };
     activeUpdate = session; root.inert = true;
     show('Preparing the update… Editing is briefly paused.');
@@ -39,6 +39,7 @@
     }, 20000);
     session.promise = (async () => {
       try {
+        if (window.HoleApertureLifecycle?.beforeLeave && await window.HoleApertureLifecycle.beforeLeave() === false) return false;
         if (window.HoleContinuity?.finishEditing && await window.HoleContinuity.finishEditing() === false) return false;
         if (session.cancelled) return false;
         if (window.HoleExtensions?.beforeLeave && await window.HoleExtensions.beforeLeave() === false) return false;

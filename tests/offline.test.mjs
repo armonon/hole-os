@@ -32,14 +32,14 @@ function testClock() {
   const timers = new Map(); let next = 0;
   return { setTimeout(fn, ms) { const id = ++next; timers.set(id, { fn, ms }); return id; }, clearTimeout(id) { timers.delete(id); }, fire(ms) { for (const [id, task] of timers) if (task.ms === ms) { timers.delete(id); task.fn(); } } };
 }
-async function client({ inert = false, finishEditing = async () => true, beforeLeave = async () => true, flush = async () => {} } = {}) {
+async function client({ aperture = false, apertureBeforeLeave = async () => true, inert = false, finishEditing = async () => true, beforeLeave = async () => true, flush = async () => {} } = {}) {
   const swHandlers = new Map(), domHandlers = new Map(), clock = testClock(), replies = []; let reloads = 0;
   const root = { inert }, body = node();
   function node() { const children = [], handlers = new Map(); return { children, handlers, setAttribute() {}, addEventListener(type, handler) { handlers.set(type, handler); }, append(...nodes) { children.push(...nodes); }, contains(target) { return target === this || children.some(n => n.contains?.(target)); } }; }
   const source = { postMessage(data) { replies.push(data); } };
-  const document = { createElement: node, body, getElementById: () => root, querySelector: () => null, addEventListener(type, handler) { domHandlers.set(type, handler); } };
+  const document = { createElement: node, body, getElementById: id => aperture ? (id === 'ap-app' ? root : null) : root, querySelector: () => null, addEventListener(type, handler) { domHandlers.set(type, handler); } };
   const serviceWorker = { addEventListener(type, handler) { swHandlers.set(type, handler); }, async register() { return { waiting: source, addEventListener() {} }; } };
-  const window = { isSecureContext: true, addEventListener() {}, HoleContinuity: { finishEditing }, HoleExtensions: { beforeLeave }, HolePersistence: { flush, status: { state: 'saved' } } };
+  const window = { isSecureContext: true, addEventListener() {}, HoleApertureLifecycle: aperture ? { beforeLeave: apertureBeforeLeave } : undefined, HoleContinuity: { finishEditing }, HoleExtensions: { beforeLeave }, HolePersistence: { flush, status: { state: 'saved' } } };
   vm.runInNewContext(clientSource, { navigator: { serviceWorker }, document, window, location: { hostname: 'hole.example', search: '', reload() { reloads++; } }, URL, URLSearchParams, setTimeout: clock.setTimeout, clearTimeout: clock.clearTimeout });
   await new Promise(resolve => setImmediate(resolve));
   return { root, body, bar: body.children[0], replies, clock, get reloads() { return reloads; }, message(data) { return swHandlers.get('message')({ data, source }); }, controllerChange() { swHandlers.get('controllerchange')(); }, interaction(type, target = root) { const event = { target, prevented: false, stopped: false, preventDefault() { this.prevented = true; }, stopImmediatePropagation() { this.stopped = true; } }; domHandlers.get(type)?.(event); return event; } };
@@ -178,4 +178,24 @@ test('build manifest is deterministic, changes with source, and excludes duplica
     const changed = await buildOffline(pub, src); assert.notEqual(changed.version, first.version);
     await assert.rejects(readFile(path.join(pub, 'assets', 'service-worker.js')), { code: 'ENOENT' });
   } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+
+test('offline navigation serves the correct Aperture document and keeps its assets pinned', async () => {
+  const w=worker({version:'aperture',content:{'/index.html':'desktop','/aperture/index.html':'aperture','/aperture/assets/aperture-ui.js':'world code'}});
+  await w.lifecycle('install');
+  for(const route of ['/aperture/','/aperture','/aperture/index.html','/aperture/?test=1'])assert.equal(await(await w.fetch(route,{navigation:true,resultingClientId:'world'})).text(),'aperture');
+  assert.equal(await(await w.fetch('/',{navigation:true})).text(),'desktop');
+  assert.equal(await(await w.fetch('/aperture/assets/aperture-ui.js',{clientId:'world'})).text(),'world code');
+  w.caches.entries.get('hole-shell-aperture').delete('/aperture/index.html');
+  assert.equal((await w.fetch('/aperture/',{navigation:true})).status,503);
+});
+
+test('Aperture participates in safe offline updates and refuses activation if its world cannot save', async () => {
+ const failed=await client({aperture:true,apertureBeforeLeave:()=>false});
+ await failed.message({type:'HOLE_PREPARE_UPDATE',requestId:'world-failed'});
+ assert.equal(failed.replies.at(-1).ready,false);assert.equal(failed.root.inert,false);
+ const saved=await client({aperture:true});await saved.message({type:'HOLE_PREPARE_UPDATE',requestId:'world-saved'});
+ assert.equal(saved.replies.at(-1).ready,true);assert.equal(saved.root.inert,true);
+ saved.controllerChange();assert.equal(saved.reloads,1);
 });
