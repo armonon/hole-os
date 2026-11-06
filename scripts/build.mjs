@@ -37,6 +37,9 @@ export async function build() {
     await rm(path.join(publicRoot, 'assets', name), { force: true });
   }
   await copyFile(path.join(sourceRoot, 'aperture-os.html'), path.join(publicRoot, 'aperture', 'index.html'));
+  // Universal Operator has its own public product page and verified app imagery.
+  await rm(path.join(publicRoot, 'operator'), { recursive: true, force: true });
+  await cp(path.join(sourceRoot, 'operator'), path.join(publicRoot, 'operator'), { recursive: true });
   await buildOffline(publicRoot, sourceRoot);
   return path.join(publicRoot, 'index.html');
 }

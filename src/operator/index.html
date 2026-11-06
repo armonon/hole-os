@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Universal Operator is a private Mac workspace for local agents, OpenClaw, shared context rooms, and reviewed computer actions.">
+  <meta property="og:title" content="Universal Operator — your local agent headquarters">
+  <meta property="og:description" content="Talk to local agents, connect OpenClaw, and bring them together in persistent project rooms.">
+  <meta property="og:image" content="https://hole-os-armonon.netlify.app/operator/media/agents-openclaw.png">
+  <title>Universal Operator — Your local agent headquarters</title>
+  <link rel="icon" href="../hole-icon.svg">
+  <link rel="stylesheet" href="./operator.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <a class="wordmark" href="../" aria-label="Hole OS home"><span class="mark">○</span><span>universal operator<small>THE CREATING CO.</small></span></a>
+    <nav aria-label="Page navigation">
+      <a href="#features">Features</a><a href="#rooms">Rooms</a><a href="#roadmap">Roadmap</a>
+    </nav>
+    <a class="button button-small" href="#download">Download</a>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell">
+      <div class="release-line"><span></span> Local alpha 0.4.2 · built for macOS</div>
+      <h1>Your agents.<br><em>In one room.</em><br>On your computer.</h1>
+      <div class="hero-copy">
+        <p>Universal Operator is a private headquarters for the AI already running on your Mac. Give every agent an identity, talk to OpenClaw, share project context, and review the work together.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/armonon/hole-os/releases/download/universal-operator-v0.4.2/Universal-Operator-0.4.2-arm64.dmg" data-download>Download for Apple Silicon <span>↓</span></a>
+          <a class="text-link" href="#inside">See what’s inside →</a>
+        </div>
+        <small>macOS 13+ · unsigned local alpha · 115 MB</small>
+      </div>
+      <button class="product-shot hero-shot" data-lightbox="./media/operator-home.png" aria-label="Open the Universal Operator home screenshot">
+        <img src="./media/operator-home.png" alt="Universal Operator mission composer with local specialist models" width="2800" height="1880">
+      </button>
+    </section>
+
+    <section class="manifesto" id="inside">
+      <div class="section-shell manifesto-grid">
+        <p class="kicker">A local first agent workspace</p>
+        <h2>One place to know who your agents are, what they know, and what they are doing.</h2>
+        <p class="manifesto-copy">Agents stop feeling like disconnected chat windows. Each one gets a stable identity and private history. Rooms give a project a home. Missions turn a rough request into a reviewable sequence of work.</p>
+      </div>
+    </section>
+
+    <section class="section-shell features" id="features">
+      <div class="section-head"><p class="kicker">Available now</p><h2>A working local product.</h2><p>Version 0.4.2 is a tested Mac application. These capabilities are implemented today.</p></div>
+      <div class="feature-grid">
+        <article class="tile blue"><span class="tile-icon">◎</span><h3>OpenClaw, connected</h3><p>Discover an existing OpenClaw agent and talk to it with its workspace, memory, skills, tools, and approval policy intact.</p></article>
+        <article class="tile violet"><span class="tile-icon">•••</span><h3>Persistent agents</h3><p>Create named collaborators with a responsibility, runtime, instructions, searchable conversation, export, archive, and retry.</p></article>
+        <article class="tile teal"><span class="tile-icon">▤</span><h3>Context rooms</h3><p>Keep a brief, collaborators, conversation, and results together. Agents work through a shared task in a clear sequence.</p></article>
+        <article class="tile orange"><span class="tile-icon">⌘</span><h3>Reviewed Mac actions</h3><p>Inspect one chosen window and approve one exact action at a time. Operator verifies the target again and leaves a receipt.</p></article>
+        <article class="tile ink"><span class="tile-icon">↳</span><h3>Local model routing</h3><p>Use installed Ollama and LM Studio models. Assign a different model to reasoning, building, research, and review.</p></article>
+        <article class="tile paper"><span class="tile-icon">✓</span><h3>Recoverable work</h3><p>Messages, rooms, missions, selected sources, settings, events, and receipts stay local and can travel in a validated backup.</p></article>
+      </div>
+    </section>
+
+    <section class="showcase section-shell">
+      <div class="showcase-copy"><p class="kicker">Your local roster</p><h2>Bring the agents you already have.</h2><p>Builder and Reviewer can run directly on local Ollama models. OpenClaw connects as its own runtime, keeping the identity and operating policy you already configured.</p><ul><li>Stable one-to-one conversations</li><li>Separate model and runtime identities</li><li>Private histories stored on your Mac</li></ul></div>
+      <button class="product-shot" data-lightbox="./media/agents-openclaw.png" aria-label="Open the connected agents screenshot"><img src="./media/agents-openclaw.png" loading="lazy" alt="Builder, Reviewer, and OpenClaw main connected in Universal Operator" width="2800" height="1880"></button>
+    </section>
+
+    <section class="room-section" id="rooms">
+      <div class="section-shell room-grid">
+        <button class="product-shot room-shot" data-lightbox="./media/agent-room-collaboration.jpg" aria-label="Open the project room screenshot"><img src="./media/agent-room-collaboration.jpg" loading="lazy" alt="A shared Universal Operator project room with several local agents" width="2180" height="1480"></button>
+        <div class="showcase-copy"><p class="kicker">Context with a home</p><h2>A room for every project.</h2><p>Put several agents around the same brief. Each collaborator receives the task and the bounded output that came before it, then saves an attributed contribution back to the room.</p><div class="fact-row"><strong>Private</strong><span>Room context stays out of other rooms.</span></div><div class="fact-row"><strong>Durable</strong><span>Jobs and messages survive restarts.</span></div><div class="fact-row"><strong>Visible</strong><span>You can see who produced each result.</span></div></div>
+      </div>
+    </section>
+
+    <section class="section-shell proof">
+      <p class="kicker">Release proof</p>
+      <div class="proof-grid"><div><strong>39 / 39</strong><span>automated tests passing</span></div><div><strong>2</strong><span>verified Mac architectures</span></div><div><strong>Local</strong><span>workspace and conversations</span></div><div><strong>Explicit</strong><span>approval for computer actions</span></div></div>
+    </section>
+
+    <section class="roadmap" id="roadmap">
+      <div class="section-shell">
+        <div class="section-head"><p class="kicker">Where this is going</p><h2>A universal computer operator.</h2><p>The current release establishes the private agent hub. The next releases extend the same identities, rooms, permissions, and event history.</p></div>
+        <div class="roadmap-grid">
+          <article><span class="phase live">Now</span><h3>Local headquarters</h3><p>Agents, OpenClaw, rooms, missions, local models, backups, and individually reviewed Mac actions.</p></article>
+          <article><span class="phase next">Next</span><h3>Useful agency</h3><p>Selected-folder tools, versioned artifacts, review requests, durable memory, stronger runtime health, and a Needs You inbox.</p></article>
+          <article><span class="phase later">Then</span><h3>Your private server</h3><p>Pair a phone, keep jobs running after the window closes, revoke devices, and reach your agents safely on your own network.</p></article>
+          <article><span class="phase later">Later</span><h3>Presence and publishing</h3><p>Build websites in rooms, review exact releases, publish through configured providers, roll back, and manage a public presence.</p></article>
+        </div>
+        <button class="product-shot roadmap-shot" data-lightbox="./media/host-mode-roadmap.png" aria-label="Open the Host mode roadmap screenshot"><img src="./media/host-mode-roadmap.png" loading="lazy" alt="Universal Operator Host mode and connection roadmap" width="2800" height="1880"></button>
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div class="section-shell download-grid">
+        <div><p class="kicker">Download 0.4.2</p><h2>Start on your Mac.</h2><p>This is an unsigned local alpha for people comfortable running software they trust. It uses your installed Ollama, LM Studio, or OpenClaw runtime and does not download a model for you.</p></div>
+        <div class="download-card">
+          <h3>Universal Operator for macOS</h3>
+          <p>macOS 13 or newer</p>
+          <a class="button primary full" href="https://github.com/armonon/hole-os/releases/download/universal-operator-v0.4.2/Universal-Operator-0.4.2-arm64.dmg" data-download>Apple Silicon DMG <span>115 MB ↓</span></a>
+          <a class="button full" href="https://github.com/armonon/hole-os/releases/download/universal-operator-v0.4.2/Universal-Operator-0.4.2-x64.zip">Intel Mac ZIP <span>118 MB ↓</span></a>
+          <div class="checksum"><span>SHA-256 · Apple Silicon DMG</span><code id="checksum">d573aece43aad651dd012d6b852971b8c7f53e39d1ea688ef9114730afe6c148</code><button type="button" data-copy-checksum>Copy checksum</button></div>
+          <small>Apple has not signed or notarized this alpha. Your workspace remains on this Mac unless you explicitly export it.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot section-shell"><a class="wordmark" href="../"><span class="mark">○</span><span>universal operator</span></a><p>Part of Hole OS · The Creating Co.</p><div><a href="https://github.com/armonon/hole-os">GitHub</a><a href="../aperture/">Aperture</a><a href="../">Open Hole OS</a></div></footer>
+
+  <dialog class="lightbox" aria-label="Product screenshot"><button type="button" data-close-lightbox aria-label="Close screenshot">×</button><img alt=""></dialog>
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./operator.js"></script>
+</body>
+</html>
